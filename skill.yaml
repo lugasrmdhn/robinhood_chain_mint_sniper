@@ -1,0 +1,22 @@
+name: robinhood_chain_mint_sniper
+title: Robinhood Chain Mint Sniper
+description: Snipe subsecond free mints on Robinhood Chain with direct signing, a gas reserve, and receipt and balance verification.
+category: Finance
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In the 14 day window later Robinhood Chain free mint runs use direct signing from a held key instead of the Binance preview to execute round trip, poll at 0.2 seconds or faster, keep gas reserved for transfers, use EIP-55 addresses and a 100000 gas limit, mint to cap before transfer, and show no window missed because of the Binance round trip
+    window_days: 14
+  rationale: The Binance preview to execute path failed 40 of 40 $DROG mint attempts because a bag lasts a fraction of a second while the round trip took about 2.5 seconds, and the direct signing sniper that polls every 0.2 seconds then collected 40 bags in the main wallet. The same work showed Robinhood Chain 4663 rules not covered by the Binance BSC skill or the Elysium skill, namely EIP-55 checksum addresses, a 100000 gas limit for transfers, a gas reserve for moving bags, minting to the 10 bag cap before transfer, and reading balanceOf instead of the cumulative freeBy value. Skill search found no skill covering Robinhood Chain or direct signing free mint sniping. The deterministic repeated handoff suppression candidates were rejected as loop cadence rather than skill addressable, and the 85 terminal tool failures carry no single missing instruction beyond this signing mechanism.
+  evidence_handles:
+  - ~/workspace/drog/snipe.py
+  - ~/MEMORY.md
+  - ~/dreams/alignment/derived/ALIGNMENT_SYNTHESIS.md
+  - drog-sniper-watchdog
+  needs_review: false
+  review_after: 2026-11-27T06:43:50.038271+00:00
+  reviewed_at: 2026-11-13T06:43:50.038271+00:00
+  run_id: sirun_9fbc883b7b9145dfbf0a02ebd553869a
