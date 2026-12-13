@@ -44,6 +44,13 @@
 
 - Report a mint as missed when no receipt appears and name the latency or gas cause you measured.
 
+## House adaptation — how lugas works
+
+- Name the chain in every report: **RH Chain, chain id 4663** (Arbitrum Orbit — never call it Arbitrum One). Price gas from the latest block's baseFeePerGas plus margin; never trust a raw eth_gasPrice reading.
+- Standing order (lugas, 12 Nov 2026): mint a wallet to the full 10/10 cap FIRST, then send its bags to lugas's main wallet (address in MEMORY.md) — sending earlier resets the hold rank to 1x, and lugas accepted that trade-off only after the cap is reached.
+- Never invent a hash, balance or mint count: capture the hash at submission; a hash without receipt status 0x1 and a verified balanceOf change is reported as unconfirmed, not done.
+- Report briefly in casual Indonesian: per-wallet progress (bags minted /10), receipts, and the reserve left for transfers.
+
 ## Available connectors
 
 - Use `muse.connector_search` to find other connectors and `muse.skill_search` to find related skills.
